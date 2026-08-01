@@ -1,0 +1,49 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Compila o sidecar (scraper) pro Windows
+        working-directory: desktop/scraper
+        run: |
+          bun install
+          bun build scrape.mjs --compile --target=bun-windows-x64 --outfile ../src-tauri/binaries/scraper-x86_64-pc-windows-msvc
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Instala Tauri CLI
+        working-directory: desktop
+        run: bun install
+
+      - name: Build do app (NSIS + MSI)
+        working-directory: desktop
+        run: bun x tauri build
+
+      - name: Renomeia o instalador
+        shell: bash
+        working-directory: desktop
+        run: |
+          mkdir -p out
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/ProspectaJob-windows-setup.exe
+
+      - name: Publica no release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'push' && github.ref_name || 'v1.0.0' }}
+          files: desktop/out/ProspectaJob-windows-setup.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

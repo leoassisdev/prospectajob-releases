@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProspectaJob</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html, body { margin: 0; height: 100%; background: #0f172a; color: #e2e8f0; }
+    .hd { background: linear-gradient(135deg, #6366f1, #d946ef); padding: 20px; }
+    .hd b { font-size: 20px; color: #fff; } .hd span { display: block; font-size: 12px; color: #ffffffcc; margin-top: 2px; }
+    .p { padding: 20px; }
+    label { font-size: 12px; color: #94a3b8; display: block; margin: 12px 0 5px; }
+    input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 14px; }
+    button { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 10px; background: #6366f1; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .link { background: none; color: #94a3b8; font-weight: 400; font-size: 13px; width: auto; margin: 0; }
+    .err { color: #fca5a5; font-size: 13px; margin-top: 12px; }
+    .ok { color: #86efac; font-size: 13px; margin-top: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #94a3b8; }
+    .bar { height: 7px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 12px; }
+    .bar > i { display: block; height: 100%; background: #6366f1; width: 0%; transition: width .3s; }
+    .muted { font-size: 12px; color: #64748b; margin-top: 12px; line-height: 1.5; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="hd"><b>ProspectaJob</b><span>Extrator de Leads — Desktop</span></div>
+  <div class="p">
+    <div id="login">
+      <label>E-mail</label><input id="email" type="email" placeholder="voce@empresa.com" />
+      <label>Senha</label><input id="password" type="password" placeholder="••••••••" />
+      <button id="btnLogin">Entrar</button>
+      <div id="loginErr" class="err hidden"></div>
+    </div>
+    <div id="app" class="hidden">
+      <div class="row"><span id="who"></span><button class="link" id="btnLogout">Sair</button></div>
+      <label>Nicho / segmento</label><input id="niche" placeholder="ex: dentista, restaurante, academia" />
+      <label>Cidade / Estado</label><input id="location" placeholder="ex: Ouro Preto, MG" />
+      <button id="btnScrape">Extrair leads</button>
+      <div class="bar hidden" id="progWrap"><i id="progBar"></i></div>
+      <div id="status" class="muted"></div>
+      <div class="muted">A extração usa o Google Chrome do seu computador (sua conexão) — sem limites. Deixe a janela aberta até terminar.</div>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

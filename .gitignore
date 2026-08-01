@@ -1,0 +1,9 @@
+node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/binaries/
+desktop/out/
+bun.lock
+*.dmg
+*.exe
+.DS_Store
+._*
